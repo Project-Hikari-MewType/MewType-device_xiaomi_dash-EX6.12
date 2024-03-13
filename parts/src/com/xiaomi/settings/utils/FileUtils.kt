@@ -34,6 +34,7 @@ object FileUtils {
      *
      * @return the read line contents, or null on failure
      */
+    @JvmStatic
     fun readOneLine(fileName: String): String? {
         var reader: BufferedReader? = null
         var line: String? = null
@@ -59,6 +60,7 @@ object FileUtils {
      *
      * @return true on success, false on failure
      */
+    @JvmStatic
     fun writeLine(fileName: String, value: String): Boolean {
         var writer: BufferedWriter? = null
         try {
@@ -82,13 +84,16 @@ object FileUtils {
     }
 
     /** Checks whether the given file exists. */
+    @JvmStatic
     fun fileExists(fileName: String): Boolean = File(fileName).exists()
 
     /** Checks whether the given file is readable. */
+    @JvmStatic
     fun isFileReadable(fileName: String): Boolean =
         File(fileName).let { it.exists() && it.canRead() }
 
     /** Checks whether the given file is writable. */
+    @JvmStatic
     fun isFileWritable(fileName: String): Boolean =
         File(fileName).let { it.exists() && it.canWrite() }
 }

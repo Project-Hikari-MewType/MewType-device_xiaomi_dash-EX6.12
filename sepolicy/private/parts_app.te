@@ -43,3 +43,7 @@ binder_call(parts_app, cameraserver)
 allow parts_app media_session_service:service_manager find;
 allow parts_app audioserver_service:service_manager find;
 allow parts_app radio_service:service_manager find;
+
+# Thermal profiles: read/write /sys/class/thermal/thermal_message/sconfig.
+allow parts_app parts_thermal_sysfs:dir search;
+allow parts_app parts_thermal_sysfs:file rw_file_perms;

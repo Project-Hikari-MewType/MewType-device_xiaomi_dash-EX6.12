@@ -1,1 +1,2 @@
 attribute dash_native_app_zygote;
+attribute parts_thermal_sysfs;
