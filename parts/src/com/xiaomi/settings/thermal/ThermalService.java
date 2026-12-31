@@ -20,7 +20,6 @@ import android.app.ActivityManager;
 import android.app.ActivityTaskManager;
 import android.app.ActivityTaskManager.RootTaskInfo;
 import android.app.IActivityTaskManager;
-import android.app.TaskStackListener;
 import android.app.Service;
 import android.app.TaskStackListener;
 import android.content.BroadcastReceiver;
@@ -70,6 +69,7 @@ public class ThermalService extends Service {
         }
         mThermalUtils = new ThermalUtils(this);
         registerReceiver();
+        setThermalProfile();
         super.onCreate();
     }
 

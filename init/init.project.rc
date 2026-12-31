@@ -63,6 +63,7 @@ on post-fs-data
     mkdir /data/vendor/thermal 0771 root system
     mkdir /data/vendor/thermal/config 0771 root system
     chown system system /sys/class/thermal/thermal_message/sconfig
+    write /sys/class/thermal/thermal_message/sconfig 0
     chown system system /sys/class/thermal/thermal_message/boost
     chown system system /sys/class/thermal/thermal_message/temp_state
     chown system system /sys/class/thermal/thermal_message/balance_mode

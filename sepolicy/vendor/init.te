@@ -1,1 +1,5 @@
 allow init display_dbi_block_device:blk_file rw_file_perms;
+
+# Set default thermal profile early before parts app starts.
+allow init sysfs_therm:dir search;
+allow init sysfs_therm:file { open write };
