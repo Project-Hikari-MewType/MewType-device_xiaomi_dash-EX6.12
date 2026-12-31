@@ -20,17 +20,11 @@ import android.app.role.RoleManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.os.UserHandle;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
-import android.os.RemoteException;
-import android.os.SystemProperties;
 import android.os.UserHandle;
 import android.provider.MediaStore;
-import android.view.Display;
-import android.view.Surface;
-import android.view.WindowManager;
 
 import androidx.preference.PreferenceManager;
 
@@ -83,7 +77,6 @@ public final class ThermalUtils {
     private static final String GMEET_PACKAGE = "com.google.android.apps.tachyon";
 
     private Context mContext;
-    private Display mDisplay;
     private SharedPreferences mSharedPrefs;
 
     protected ThermalUtils(Context context) {
@@ -155,6 +148,10 @@ public final class ThermalUtils {
     }
 
     protected int getStateForPackage(String packageName) {
+        if (packageName == null || packageName.isEmpty()) {
+            return STATE_DEFAULT;
+        }
+
         String value = getValue();
         String[] modes = value.split(":");
         int state = STATE_DEFAULT;
