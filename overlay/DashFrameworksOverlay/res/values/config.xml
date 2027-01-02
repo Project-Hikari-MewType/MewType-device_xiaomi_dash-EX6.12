@@ -511,4 +511,10 @@
          (tsl2525_als) reports a handful of events per boot on this device, the
          raw ADC sensor reports continuously. -->
     <string name="config_displayLightSensorType">xiaomi.sensor.ambientlight.raw</string>
+
+    <!-- Disable SoftwareMusicHal ambient music polling. The Pixel music model
+         cannot run on MediaTek's SoundTrigger HAL and the 30-second polling
+         repeatedly opens AUDIO_SOURCE_HOTWORD, which the vendor audio HAL
+         rejects while another capture stream is active. -->
+    <bool name="config_supportsBackgroundMusicRecognition">false</bool>
 </resources>
