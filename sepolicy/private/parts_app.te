@@ -44,6 +44,17 @@ allow parts_app media_session_service:service_manager find;
 allow parts_app audioserver_service:service_manager find;
 allow parts_app radio_service:service_manager find;
 
+# Settings/ThermalActivity services not covered by app_domain().
+allow parts_app autofill_service:service_manager find;
+allow parts_app app_function_service:service_manager find;
+allow parts_app hint_service:service_manager find;
+allow parts_app protolog_configuration_service:service_manager find;
+allow parts_app role_service:service_manager find;
+allow parts_app sensitive_content_protection_service:service_manager find;
+allow parts_app storagestats_service:service_manager find;
+allow parts_app uimode_service:service_manager find;
+allow parts_app voiceinteraction_service:service_manager find;
+
 # Thermal profiles: read/write /sys/class/thermal/thermal_message/sconfig.
 allow parts_app parts_thermal_sysfs:dir search;
 allow parts_app parts_thermal_sysfs:file rw_file_perms;
