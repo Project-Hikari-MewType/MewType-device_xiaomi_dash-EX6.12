@@ -25,3 +25,7 @@ allow mtk_hal_camera mtk_hal_mali_platform_default_service:service_manager find;
 
 # DSAC fast-direct buffer mapping via /dev/dio_dma_mapper_misc (stock parity).
 allow mtk_hal_camera dio_dma_mapper_device:chr_file { ioctl read write getattr lock append map open watch watch_reads };
+
+# Camera probes an unmapped default property; vendor domains are neverallowed
+# to read default_prop directly, so only silence the benign audit denial.
+dontaudit mtk_hal_camera default_prop:file r_file_perms;

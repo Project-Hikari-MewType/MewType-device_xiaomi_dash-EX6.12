@@ -12,4 +12,6 @@ allow hal_hypsys_vendor secinfo_block_device:blk_file { getattr setattr };
 allow hal_hypsys_vendor sysfs:file rw_file_perms;
 allow hal_hypsys_vendor sysfs_batteryinfo:dir search;
 allow hal_hypsys_vendor sysfs_batteryinfo:file r_file_perms;
+allow hal_hypsys_vendor sysfs_power_supply:dir search;
+allow hal_hypsys_vendor sysfs_power_supply:file r_file_perms;
 r_dir_file(hal_hypsys_vendor, sysfs_therm)

@@ -1,0 +1,4 @@
+# Settings traverses power_supply sysfs nodes for battery health and charging info.
+allow system_app sysfs_batteryinfo:dir search;
+allow system_app sysfs_power_supply:dir search;
+allow system_app sysfs_power_supply:file r_file_perms;

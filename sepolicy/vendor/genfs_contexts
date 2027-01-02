@@ -45,6 +45,18 @@ genfscon sysfs /devices/platform/soc/11f01000.i2c/i2c-5/5-0034/11f01000.i2c:mt63
 genfscon sysfs /devices/platform/soc/11f01000.i2c/i2c-5/5-0034/11f01000.i2c:mt6375@34:mtk_gauge/power_supply/ u:object_r:sysfs_batteryinfo:s0
 genfscon sysfs /devices/platform/soc/11f04000.i2c/i2c-12/12-0055/power_supply/ u:object_r:sysfs_batteryinfo:s0
 
+# Battery/charger nodes read directly by system_server and system_app.
+genfscon sysfs /devices/platform/battery-manager/power_supply/battery/voltage_now u:object_r:sysfs_power_supply:s0
+genfscon sysfs /devices/platform/battery-manager/power_supply/battery/current_now u:object_r:sysfs_power_supply:s0
+genfscon sysfs /devices/platform/battery-manager/power_supply/battery/cycle_count u:object_r:sysfs_power_supply:s0
+genfscon sysfs /devices/platform/battery-manager/power_supply/battery/charge_full u:object_r:sysfs_power_supply:s0
+genfscon sysfs /devices/platform/battery-manager/power_supply/battery/charge_full_design u:object_r:sysfs_power_supply:s0
+genfscon sysfs /devices/platform/battery-manager/power_supply/battery/energy_full u:object_r:sysfs_power_supply:s0
+genfscon sysfs /devices/platform/battery-manager/power_supply/battery/energy_full_design u:object_r:sysfs_power_supply:s0
+genfscon sysfs /devices/platform/battery-manager/power_supply/battery/soh u:object_r:sysfs_power_supply:s0
+genfscon sysfs /devices/platform/charger/power_supply/usb/voltage_now u:object_r:sysfs_power_supply:s0
+genfscon sysfs /devices/platform/charger/power_supply/usb/current_now u:object_r:sysfs_power_supply:s0
+
 # Block
 genfscon sysfs /devices/platform/soc/16810000.ufshci/host0/target0:0:0/0:0:0:0/block/sda u:object_r:sysfs_devices_block:s0
 genfscon sysfs /devices/platform/soc/16810000.ufshci/host0/target0:0:0/0:0:0:1/block/sdb u:object_r:sysfs_devices_block:s0
@@ -122,6 +134,7 @@ genfscon sysfs /devices/platform/1c01a000.spmi/spmi-0/0-09/mt6685-rtc/wakeup u:o
 genfscon sysfs /devices/platform/1c01a000.spmi/spmi-0/0-0e/1c01a000.spmi:mt6379@e:adc/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/1c01a000.spmi/spmi-0/0-0e/1c01a000.spmi:mt6379@e:auxadc/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/1c01a000.spmi/spmi-0/0-0e/1c01a000.spmi:mt6379@e:chg/power_supply/primary_chg/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/1c01a000.spmi/spmi-0/0-0e/1c01a000.spmi:mt6379@e/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/1c01a000.spmi/spmi-0/0-0e/1c01a000.spmi:mt6379@e:mtk-gauge/power_supply/mt6379-gauge1/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/1c01a000.spmi/spmi-0/0-0e/1c01a000.spmi:mt6379@e:tcpc/tcpc/type_c_port0/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/1c01a000.spmi/spmi-0/0-0e/1c01a000.spmi:mt6379@e:tcpc/wakeup u:object_r:sysfs_wakeup:s0
